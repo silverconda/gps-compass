@@ -1,0 +1,51 @@
+# Model definitions, ranges and data dictionary
+
+## Paired heading experiment
+
+Each of 384 seeded random skies contains 14 candidate directions. Azimuth is uniform, and sine elevation is uniform from sin(5°) to sin(85°). Platform heading is uniform on a full turn. The same sky, noise and local-reflection phases are reused across counterfactuals. Factors are six scenes, three elevation masks (10, 20, 30°), four baseline lengths (0.35, 0.7, 1, 2 m), three pitches (0, 10, 30°), three ground attenuation levels (0, 6, 12 dB), three differential lateral PCO levels (0, 1, 3 mm), and two phase-correction states (none, exact). This gives **3,888 cells × 384 skies = 1,492,992 attempted case–sky evaluations**, of which **1,282,824** pass the screen. These are paired evaluations with repeated draws, not 1.49 million statistically independent skies. With exact correction, results across the imposed PCO levels coincide by construction.
+
+Each scene assumes the following voltage factors before angular modulation, effective ground height, front-side wall range reference, wall normal and obstruction. Directions in this document use ENU, azimuth clockwise from north. Noise is zenith single-endpoint standard deviation in mm.
+
+| Scene | Ground, wall, local factors | Height / wall distance (m) | Normal / blocked half-width / elevation ceiling (°) | Noise |
+|---|---|---|---|---:|
+| Open field | .02, 0, 0 | 1.2 / 5 | 90 / 0 / 0 | 1.0 |
+| Metal roof | .34, .03, 0 | 1.0 / 6 | 80 / 0 / 0 | 1.2 |
+| Over water | .46, 0, .02 | 1.8 / 5 | 0 / 0 / 0 | 1.4 |
+| Beside facade | .10, .29, 0 | 1.3 / 4 | 90 / 55 / 60 | 1.6 |
+| Street canyon | .12, .36, .12 | 1.4 / 3 | 90 / 62 / 66 on opposite sides | 2.0 |
+| Mast by front | .10, .02, .30 | 1.2 / 2 | 45 / 16 / 55 | 1.5 |
+
+These are stress scenarios with assigned coefficients. They describe plausible mechanisms; site labels do not imply site measurements. The rear ground phase is 4πh sin(e)/λ + π plus a small common phase jitter uniform over ±0.2 rad; its amplitude is the scene ground factor times cos(e). The front phase adds 4π[B sin(pitch) + 0.035 m] sin(e)/λ. The 35 mm term denotes differing effective reflector height at the two endpoints. The ground-rejection treatment multiplies both ground voltages by 10^(−A/20). A wall ray is modulated by positive projection onto its normal; the front wall phase changes with the normal projection of horizontal baseline. The local scatterer is primarily a front-end echo. Algebra and seeds are in navigation.py.
+
+For endpoint j form z_j = 1 + ground_j + wall_j + local_j. Differential echo range is λ[arg z_front − arg z_rear]/(2π). Receiver range noise scales with 1/sqrt(max(sin e,0.12)). Body-frame PCV is a fourfold 2 mm horizon-amplitude pattern times cos² of body-frame elevation, with a 20° azimuthal difference between endpoint maps. PCO is a transverse displacement. Exact correction subtracts both imposed phase errors. Identical external noise and echoes persist. Feed-tolerance trials are separate; fourfold PCV here is prescribed rather than predicted for either feed design.
+
+Accepted skies retain five or more satellites and condition number below 50 for the centered geometry. A = −(U − mean(U)) on visible rows. Solving with mean-removed directions is equivalent to estimating a common clock intercept from the visible single differences with equal weights. K = pseudoinverse(A); the baseline perturbation is K times the vector of differential errors. This study uses equal weights even though the input noise is elevation dependent. A different weighting strategy changes the comparison. Exact heading is atan2(east,north) with angular wrapping. RMS, signed mean, 95th absolute percentile, and fraction above 0.25° refer to accepted epochs. No false fixes, tracking loop losses, ionospheric scintillation or time to fix were simulated. Bootstrap intervals resample paired independent sky indices within a scene; 2,000 resamples per comparison.
+
+## Wave calculation
+
+Fixed frequency-domain scalar H in an air x–z cross-section, invariant along y. The perfect conductor has zero normal derivative for H_y. The line source is centered at x=0, z=12 mm with Gaussian scales 6 and 5 mm. Ground footprint in section is |x|≤96 mm and −50≤z≤0 mm, with three grooves per side: 54–66, 68–80 and 82–94 mm in absolute x. The floor stays at −50 mm, in contrast to the constant-floor-thickness manufacturing model used in parts of the handbook. Source and total drive remain identical between controls.
+
+Five-point differences solve ∇²H + k²(1+3i s)H = source in air. The exterior quadratic sponge s starts beyond |x|=252 mm or |z|=198 mm and increases to unity at the box edge; H=0 at the outer edge. Missing finite-volume flux across a conducting face realizes the zero-normal-derivative condition. Geometry is staircased and the grooves are open-ended in two dimensions. Data are complex normalized field units for identical forcing. The 175 mm arc stays inside the lossless region. Sector contrast uses 10 log10(mean |H|² above / mean |H|² below) over equal ±45° sectors. This finite-radius observable includes near-field terms.
+
+100 distinct geometry, frequency, grid and boundary cases include 6 depths × 7 frequencies × 2 absorber sizes and additional endpoint checks (overlap deduplicated). Plot fields at 2 mm grid/168 mm absorber; frequency and depth comparisons at 3 mm grid/336 mm absorber. Thicknesses up to 576 mm check boundary sensitivity at L1. Small algebraic residual confirms the discrete linear system was solved; continuum accuracy must also be evaluated. The additional homogeneous-air control compares the computed complex H at radii 45–159 mm along a cut to H₀⁽¹⁾(kr), scaling both to the value at 90 mm. The finite Gaussian source differs from an ideal point. Across these samples maximum magnitude discrepancy was 0.0362 dB and phase discrepancy 0.1185°. This single control does not establish antenna calibration or convergence for every geometry.
+
+## Feed, patch and material sweeps
+
+The patch cavity/fringing study evaluates 61 lengths (47–53 mm), 7 thicknesses (2–4.4 mm) and 15 permittivities (3.2–3.9) = 6,405 resonance estimates. Formulae are implemented in hardware.resonance; frequency is in MHz. The ground plane and choke are outside that approximation.
+
+The feed study includes two and four arms, port amplitude SD of 0/.25/.75/1.5 dB, phase SD of 0/2/5/10°, and effective per-axis arm displacement SD of 0/2/6 mm. The same 256 vectors of normal deviates are rescaled in each cell = 24,576 unit–condition evaluations. The per-arm phasor equals a log-amplitude factor times exp(i phase error + ik p·u). Odd and even arms form two orthogonal mode averages x and y. The basis-corrected co-field is [(x+y)(1+sin e) + (x−y)(sin e−1)exp(2iA)]/4. Its ideal value has zero phase. The ideal circular drive is absorbed into the mode definitions. Use q=−arg(F)/k, X=[1,−u_E,−u_N,−u_U], weights cos(e) and LS to separate PCO and PCV. Broadside feed-only AR excludes displacement and compares |x+y| and |x−y| at the combiner. Signed maps for unit 0 are supplied. Arm locations are effective mode perturbations, not the physical probe coordinates. No commercial antenna is assigned these tolerances.
+
+The lossy-half-space experiment uses five illustrative materials, 3 frequencies, 81 elevations and 4 RMS surface heights = 4,860 angular/material rows. Its secondary TE-only carrier experiment adds 4 antenna heights and 3 rejection levels for 720 aggregate cases. Use ε_c=ε_r−iσ/(ωε₀), q=sqrt(ε_c−cos²e), r_s=(sin e−q)/(sin e+q), r_p=(ε_c sin e−q)/(ε_c sin e+q). Coherent roughness voltage factor is exp[−2(k σ_h sin e)²]. For circular incidence the smooth reflected power fraction is (|r_s|²+|r_p|²)/2. For the separate TE carrier trial, normalized echo multiplies r_s by 0.35 cos e, roughness, exp(−i4πh sin e/λ) and attenuation; RMS is uniform over the listed elevations. Coherent planar reflection excludes diffuse returns and time-varying sea states.
+
+## Nominal orbit study
+
+24 circular satellites at 26,560 km orbital radius form six planes with 55° inclination and synthetic Walker-style phasing, two revolutions per sidereal day. Observer radius 6,371 km; latitude 4.71°, 45° or 65°, all at longitude −74.07°. Zero initial Earth rotation phase is arbitrary. Sample 24 hours at 120 s. This yields 25,920 time–scenario records across 3 sites, 2 scenes, 3 masks and 2 suppression levels. Temporal rows are correlated and were not used for the independent-sky bootstrap. The orbital experiment uses its own simplified echo/noise model as specified in orbits.py: static 1 m north, 3 mm east PCO, ground voltage .12 or .20, ground-height difference .035 m, 1.8 mm antenna-differenced noise; the facade includes a front-only side reflection. No date-specific GPS broadcast ephemeris, building survey or Bogotá receiver data were used.
+
+## Files and reproducibility
+
+- heading-cases.csv: one row per case; primary key case is the zero-based row of epoch-errors.npz. Its error_deg array is case × epoch (NaN for excluded epochs); az_deg/el_deg are epoch × satellite; heading_deg is per epoch. selected-epochs.csv is a readable subset.
+- sky-quality.csv.gz: geometry and acceptance by scene, mask, epoch. paired-intervals.csv: paired bootstrap differences in RMS. orbital-sky.csv.gz and orbital-tracks.csv.gz: satellite directions above the horizon and time-series results.
+- wave-runs.csv, wave-arcs.csv.gz and field-{0,48}.npz: solve conditions, sampled complex fields and gridded complex H. NPZ field arrays use z as row and x as column; lengths in mm. free-space-validation.csv contains the independent radial check.
+- feed-tolerances.csv.gz, feed-maps.csv, patch-sizing.csv, surface-response.csv.gz and single-ray-material-cases.csv: design, material and propagation results with units in column names. Small residuals near zero in ideal cases are floating-point noise.
+- figures/: printable PNG plates, separately rendered 3D geometry and animated field cycle. screenshots/: actual offscreen Qt result-viewer captures; these images show calculated results in the custom viewer, not CST windows.
+- code/: independent calculations and plotting source. Version pinning and a replay sequence are in Reproduce.md. Relative paths are resolved from each script.

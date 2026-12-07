@@ -1,0 +1,182 @@
+[
+  [
+    "01-experiment-map.png",
+    "Three experiments, three kinds of evidence",
+    "The three studies answer different questions. In the heading experiment 0, 6 and 12 dB of ground-echo rejection are imposed independently of the 2D wave model. Only calibrated three-dimensional fields or measurements could identify the actual rejection of a particular patch and choke.",
+    "RESEARCH MAP"
+  ],
+  [
+    "02-geometry.png",
+    "How a phase error reaches the compass",
+    "A common translation of both antennas cancels in a short-baseline phase difference. If the front phase center alone moves 3 mm right on a north-facing 1 m baseline, the apparent heading moves by arctan(0.003) = 0.1719\u00b0. Echo phase can introduce a direction-dependent error on top of this displacement.",
+    "GEOMETRY DIAGRAM"
+  ],
+  [
+    "03-ground-rejection.png",
+    "Where ground-echo rejection helps",
+    "Ground rejection changes the assumed voltage of the ground ray only. Phase calibration removes the known differential PCO and PCV with the ground rejection held at 12 dB. Intervals quantify finite synthetic sky sampling; uncertainty about the scene model, waveform tracking and prototype is outside these intervals.",
+    "PAIRED INFERENCE"
+  ],
+  [
+    "04-phase-calibration.png",
+    "Where phase calibration helps",
+    "Ground rejection changes the assumed voltage of the ground ray only. Phase calibration removes the known differential PCO and PCV with the ground rejection held at 12 dB. Intervals quantify finite synthetic sky sampling; uncertainty about the scene model, waveform tracking and prototype is outside these intervals.",
+    "PAIRED INFERENCE"
+  ],
+  [
+    "05-open-field.png",
+    "Open field",
+    "At 1 m, the paired RMS changes from 0.194\u00b0 to 0.194\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 384 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "06-metal-roof.png",
+    "Metal roof",
+    "At 1 m, the paired RMS changes from 0.318\u00b0 to 0.210\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 384 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "07-over-water.png",
+    "Over water",
+    "At 1 m, the paired RMS changes from 0.342\u00b0 to 0.210\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 384 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "08-beside-facade.png",
+    "Beside facade",
+    "At 1 m, the paired RMS changes from 0.313\u00b0 to 0.296\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 381 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "09-street-canyon.png",
+    "Street canyon",
+    "At 1 m, the paired RMS changes from 0.928\u00b0 to 0.833\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 202 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "10-mast-by-front.png",
+    "Mast by front",
+    "At 1 m, the paired RMS changes from 0.327\u00b0 to 0.322\u00b0 when the imposed ground-ray attenuation increases from 0 to 12 dB. 384 of 384 skies pass the reference cut. The upper right includes every accepted error, even when a tail lies well beyond the RMS.",
+    "ENVIRONMENT STUDY"
+  ],
+  [
+    "11-availability.png",
+    "What the elevation mask costs",
+    "Counts refer to independent synthetic skies, not receiver time to fix. Every attenuation and calibration treatment within a given scene and mask uses the same accepted epochs. A mask change also changes the population of retained skies.",
+    "SKY AND OBSERVABILITY"
+  ],
+  [
+    "12-sky-diagram.png",
+    "A shared sky before and after obstruction",
+    "Zenith is at the center. Angular radius is proportional to zenith angle. Gray points are removed by a mask or by the assumed buildings. The same underlying sky can yield very different baseline geometry at two sites.",
+    "PAIRED GEOMETRY"
+  ],
+  [
+    "13-budget.png",
+    "How baseline length changes the PCO penalty",
+    "The 0.1\u00b0 limit on a 1 m horizontal baseline permits 1.745 mm transverse offset if that single term consumes the entire budget. With receiver noise, multipath and reference uncertainty, the antenna allocation must be smaller.",
+    "DESIGN LIMITS"
+  ],
+  [
+    "14-patch-sizing.png",
+    "Patch dimensions and dielectric tolerance",
+    "The model sweeps 61 side lengths, seven heights and 15 permittivities. It locates a first geometry for a solver. Probe inductance, finite ground and the feed network can move the match minimum away from this modal estimate.",
+    "ANALYTICAL PATCH MODEL"
+  ],
+  [
+    "15-axial-ratio.png",
+    "Which feed errors affect broadside polarization?",
+    "Each opposing pair in the four-feed surrogate samples the same desired mode. Averaging independent port errors can improve balance; correlated hybrid and routing errors need separate characterization. This is a two-mode broadside feed-balance model.",
+    "FEED TOLERANCE ENSEMBLE"
+  ],
+  [
+    "16-pcv_rms_mm.png",
+    "Residual phase-center variation",
+    "Effective arm displacements change response phase with direction. Every unit is fitted over the same weighted sky. The spread of its fitted center and its residual after that fit describe different errors. All four arms here are mathematical modal contributions, not independently measured patch phase centers.",
+    "FEED TOLERANCE ENSEMBLE"
+  ],
+  [
+    "17-east_mm.png",
+    "East phase-center offset distribution",
+    "Effective arm displacements change response phase with direction. Every unit is fitted over the same weighted sky. The spread of its fitted center and its residual after that fit describe different errors. All four arms here are mathematical modal contributions, not independently measured patch phase centers.",
+    "FEED TOLERANCE ENSEMBLE"
+  ],
+  [
+    "18-pcv-maps.png",
+    "How an individual unit varies across the sky",
+    "Common color scales allow direct comparison. Removing a fitted displacement eliminates a first-order translation signature. Angular residuals can remain because imperfectly balanced modal components interfere differently as the arrival direction changes.",
+    "FEED PHASE MAPS"
+  ],
+  [
+    "19-wave-amplitude.png",
+    "Magnitude of the calculated H field",
+    "Gray denotes conductor or masked weak phase. Horizontal magnetic polarization in this invariant cross-section permits a groove mode. The source is fixed above the central land. A 2D magnetic field cannot provide the 3D patch axial ratio, realized gain, S parameters or GNSS phase-center calibration.",
+    "2D WAVE-EQUATION SOLUTION"
+  ],
+  [
+    "20-wave-phase.png",
+    "Phase of the calculated H field",
+    "Gray denotes conductor or masked weak phase. Horizontal magnetic polarization in this invariant cross-section permits a groove mode. The source is fixed above the central land. A 2D magnetic field cannot provide the 3D patch axial ratio, realized gain, S parameters or GNSS phase-center calibration.",
+    "2D WAVE-EQUATION SOLUTION"
+  ],
+  [
+    "21-angular-fields.png",
+    "Where the grooves change the angular field",
+    "The curves sample one circular path through air. These are finite-radius amplitude patterns. The magnitude is on a shared scale; the absolute ordinate is not antenna gain. Depth can improve rejection in one sector while increasing field elsewhere.",
+    "2D FINITE-RADIUS SAMPLING"
+  ],
+  [
+    "22-groove-sweep.png",
+    "Groove depth changes the field nonmonotonically",
+    "Metric = 10 log10 of the upper-sector mean |H|\u00b2 divided by the lower-sector mean, each \u00b145\u00b0 about its normal. Groove boundaries are staircase approximations. An effective choke depth for this 2D source is not automatically an optimum for a quad-fed 3D patch.",
+    "2D GEOMETRY SWEEP"
+  ],
+  [
+    "23-convergence.png",
+    "Mesh and open-boundary sensitivity",
+    "Thin absorbers noticeably shift results; the default 120 mm screening run should not be used for precise comparisons. The 432 to 576 mm check tests the two endpoint depths at L1. Other frequencies and depths have a 120 versus 336 mm comparison. Absolute calibration would require further checks and a 3D model.",
+    "NUMERICAL VERIFICATION"
+  ],
+  [
+    "24-published-benchmark.png",
+    "What measurements from another antenna show",
+    "For this published design, front/back ratio improved from 11.5 to 22 dB while horizon axial ratio increased from 6.2 to 7.3 dB. Lower axial ratio is preferable. These observations motivate testing multiple metrics; the numerical values belong to that paper and are not validation of the present patch.",
+    "PUBLISHED HARDWARE BENCHMARK"
+  ],
+  [
+    "25-bogota-tracks.png",
+    "Bogota \u2022 one simulated day",
+    "Orbital motion and Earth rotation generate continuous sky tracks. Gaps in heading curves indicate failed geometry screening. Site names set latitude and longitude only; these are idealized satellites and environments rather than a reconstruction of a measured day.",
+    "NOMINAL CONSTELLATION"
+  ],
+  [
+    "26-midlatitude-tracks.png",
+    "Midlatitude \u2022 one simulated day",
+    "Orbital motion and Earth rotation generate continuous sky tracks. Gaps in heading curves indicate failed geometry screening. Site names set latitude and longitude only; these are idealized satellites and environments rather than a reconstruction of a measured day.",
+    "NOMINAL CONSTELLATION"
+  ],
+  [
+    "27-high-latitude-tracks.png",
+    "High latitude \u2022 one simulated day",
+    "Orbital motion and Earth rotation generate continuous sky tracks. Gaps in heading curves indicate failed geometry screening. Site names set latitude and longitude only; these are idealized satellites and environments rather than a reconstruction of a measured day.",
+    "NOMINAL CONSTELLATION"
+  ],
+  [
+    "28-fresnel.png",
+    "Reflection depends on angle and polarization",
+    "The two linear components reflect differently. A circular incident wave therefore need not return as a pure wave of the opposite circular sense. Material properties are fixed example inputs, not measured soil, water or concrete samples.",
+    "MATERIAL SENSITIVITY"
+  ],
+  [
+    "29-roughness.png",
+    "How surface roughness affects the coherent echo",
+    "At grazing incidence a given vertical surface displacement causes a smaller path-length change. Increasing roughness removes energy from the coherent reflected beam in this model; total multipath can still contain diffuse components. This is a propagation sensitivity study independent of the six navigation scenes.",
+    "MATERIAL SENSITIVITY"
+  ],
+  [
+    "30-material-range.png",
+    "From a smooth surface to a single-carrier bias",
+    "The received echo uses 0.35 cos(elevation) times the complex TE reflection and roughness factor. The receiver tracks the phase of the complex sum. Range error here is for one satellite and one antenna; the paired navigation experiment uses a separate scene model.",
+    "MATERIAL SENSITIVITY"
+  ]
+]

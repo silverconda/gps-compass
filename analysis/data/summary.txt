@@ -1,0 +1,4 @@
+Synthetic calibration [constant,E,N,U] mm: [ 7.  3. -2.  6.]
+Weighted residual RMS mm: 0.968722
+Monte Carlo 1 m standard deviation deg: 0.094656
+Linear covariance 1 m standard deviation deg: 0.093514
