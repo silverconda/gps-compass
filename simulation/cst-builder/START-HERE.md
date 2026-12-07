@@ -1,5 +1,5 @@
 # GPS L1 compass — CST Studio Suite 2024 project builder
-Extract the complete ZIP to a writable Windows folder. Double-click **Build-Projects.cmd** on a computer with desktop CST Studio Suite 2024 installed and licensed. The builder asks the registered CST automation server to create six editable Microwave Studio projects, adds the model history, and saves each as a native .cst file in a fresh timestamped folder. Check the CST window's version if several releases are installed. Building and saving are separate from meshing and solving. Native generation and RF performance have not been verified in CST on the author's machine. No solved binary project is supplied.
+Use a writable Windows copy of this folder (`simulation/cst-builder` in the repository). Double-click **Build-Projects.cmd** on a computer with desktop CST Studio Suite 2024 installed and licensed. The builder asks the registered CST automation server to create six editable Microwave Studio projects, adds the model history, and saves each as a native .cst file in a fresh timestamped folder. Check the CST window's version if several releases are installed. Building and saving are separate from meshing and solving. Native generation and RF performance have not been verified in CST on the author's machine. No solved binary project is supplied.
 
 ## Which file to open first
 | Model | Ports | Purpose |
@@ -21,7 +21,7 @@ The example uses a 49.88 mm square PEC patch, 3.2 mm substrate, relative permitt
 5. At L1 inspect absolute realized RHCP/LHCP gain, axial ratio, radiation efficiency, operating reflected power and full angular phase. Export below-horizon and front/back patterns for multipath. For a phase fit use an illuminated sky region with a common origin, angular basis and power normalization. Increase mesh density and open padding independently. Record changes in gain, fitted offset, PCV and predicted heading.
 
 ## Export and analyze CST data
-Install Python 3 and the dependencies with "py -m pip install -r analysis/requirements.txt". Commands below run from the extracted project root.
+Set up the offline Python 3.14 environment once with `offline-python/python-3.14/install-offline.cmd` (see the repository README). No internet access is needed. In the commands below, `py` stands for that environment's interpreter, `offline-python\python-3.14\.venv\Scripts\python.exe`. Run them from this folder (`simulation/cst-builder`). `analysis/requirements.txt` lists the subset of the lock file these scripts import.
 
 **Active match.** Export all ports from CST as 50-ohm Touchstone. For a four-port unit run:
 

@@ -1,8 +1,8 @@
 # Reproduce the atlas
 
-Keep the folder structure. To inspect results, open Explore.html or Results-Atlas.pdf directly; neither requires installation. To recalculate, install the versions in requirements.txt in a Python 3 environment. Scripts overwrite their own generated files in data/ and figures/, so use an extracted working copy. The direct sparse scattering solves require more memory than the other scripts; the widest absorber is the most demanding case.
+Keep the folder structure. To inspect results, open Explore.html or Results-Atlas.pdf directly; neither requires installation. To recalculate, use the offline Python 3.14 environment from `offline-python/python-3.14` (the versions in requirements.txt are the subset of its lock file these scripts import). Scripts overwrite their own generated files in data/ and figures/, so work in a copy of this folder or restore the committed outputs afterwards with `git checkout -- simulation/results-atlas`. The direct sparse scattering solves require more memory than the other scripts; the widest absorber is the most demanding case.
 
-Run these commands from the extracted folder, in order:
+Run these commands from this folder, in order:
 
     python code/navigation.py
     python code/statistics.py

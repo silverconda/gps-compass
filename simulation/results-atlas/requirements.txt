@@ -1,0 +1,10 @@
+# Pinned to the offline lock in offline-python/python-3.14/requirements-win314.txt.
+# Install offline with offline-python/python-3.14/install-offline.cmd (no internet needed).
+# pandas 2.3.3 replaces the atlas's original 2.2.3 pin, which has no Python 3.14 wheel.
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.3.3
+matplotlib==3.10.8
+Pillow==13.0.0
+# Desktop viewer only (code/view_results.py):
+PyQt5==5.15.11

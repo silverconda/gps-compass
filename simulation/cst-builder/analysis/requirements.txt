@@ -1,0 +1,6 @@
+# Pinned to the offline lock in offline-python/python-3.14/requirements-win314.txt.
+# Install offline with offline-python/python-3.14/install-offline.cmd (no internet needed).
+numpy==2.3.5
+matplotlib==3.10.8
+# Touchstone import in active_match.py:
+scikit-rf==2.3.0

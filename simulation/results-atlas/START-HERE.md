@@ -1,6 +1,6 @@
 # GPS L1 compass simulation results atlas
 
-Extract the ZIP and open **Explore.html**. It works offline. Select a reflector scene, baseline, pitch, elevation mask, transverse phase-center offset, calibration state and ground rejection. The metrics, bars and table change together. The Figure gallery includes the antenna drawing and an animated phase cycle. **Results-Atlas.pdf** is the printable edition. The screenshots folder contains four captures from the supplied Qt desktop viewer displaying actual computed results.
+Open **Explore.html** in this folder. It works offline. Select a reflector scene, baseline, pitch, elevation mask, transverse phase-center offset, calibration state and ground rejection. The metrics, bars and table change together. The Figure gallery includes the antenna drawing and an animated phase cycle. **Results-Atlas.pdf** is the printable edition. The screenshots folder contains four captures from the supplied Qt desktop viewer displaying actual computed results.
 
 ## Where to look first
 
@@ -38,7 +38,7 @@ At L1, the 2D model with 3 mm grid and 336 mm absorbing layer gives upper/lower 
 
 The paired studies test how assumed changes propagate through a stated model. The 2D solver independently solves a field equation for a cross-section. Its results were **not** used to set the 12 dB input to the heading experiments. The PDF makes that separation explicit. The source and geometry do not represent a three-dimensional quad-fed radiator or the specified CST feed launch. No CST runs, CST screenshots, VNA measurements, chamber measurements or surveyed receiver observations were obtained for this atlas.
 
-For a prototype claim, take the flat and grooved projects from Compass-CST-2024.zip. Export complex installed RHCP/LHCP patterns for both endpoints with the same origin, basis, directional grid and power reference. Replace assigned phase and ray responses with those exports, retaining common skies. Check the predicted bias and availability against a surveyed baseline over matched field sessions. The 2025 comparison offers a practical example of chamber and field measurements on a different antenna.
+For a prototype claim, take the flat and grooved projects built from `simulation/cst-builder`. Export complex installed RHCP/LHCP patterns for both endpoints with the same origin, basis, directional grid and power reference. Replace assigned phase and ray responses with those exports, retaining common skies. Check the predicted bias and availability against a surveyed baseline over matched field sessions. The 2025 comparison offers a practical example of chamber and field measurements on a different antenna.
 
 ## Sources for comparison
 
